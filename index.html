@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Tanzania Civics: Culture - Syllabus, Quiz & Audio Song</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f5efe3 0%, #faf3e4 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #2c2b28;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #fffef7;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .hero {
+            background: linear-gradient(135deg, #1e3c2c, #0a2a1a);
+            padding: 2rem 2rem 1.8rem;
+            text-align: center;
+            border-bottom: 6px solid #f5b042;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            letter-spacing: -0.5px;
+            color: #fae67a;
+            text-shadow: 2px 2px 0 #8b5a2b;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #f7e5b5;
+            margin-top: 0.6rem;
+        }
+
+        .tanzania-tag {
+            background: #e6c98e;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #1e3c2c;
+            margin-top: 0.8rem;
+        }
+
+        /* Syllabus Grid */
+        .syllabus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.8rem;
+            padding: 2rem 2rem 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0e2ca;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-header {
+            background: #fef1cf;
+            padding: 1rem 1.5rem;
+            border-bottom: 2px solid #e9c480;
+            border-radius: 1.5rem 1.5rem 0 0;
+        }
+
+        .card-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2b4b2f;
+        }
+
+        .card-body {
+            padding: 1.4rem 1.8rem;
+        }
+
+        .topic-list {
+            list-style: none;
+        }
+
+        .topic-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .topic-list li::before {
+            content: "✦";
+            color: #f5b042;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .negative-gender {
+            background: #fff0ed;
+            border-left: 6px solid #c34a36;
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+        }
+
+        .sub-bullet {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .sub-bullet li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: #faf5e6;
+            margin: 0.5rem 2rem 1.8rem 2rem;
+            border-radius: 1.8rem;
+            padding: 1.8rem 2rem;
+            border: 1px solid #eedfa0;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px dashed #d4bc7a;
+            padding-bottom: 0.8rem;
+        }
+
+        .quiz-header h2 {
+            font-size: 1.9rem;
+            color: #b6560c;
+        }
+
+        .quiz-score {
+            background: #1e3c2c;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            color: #fae67a;
+            font-weight: bold;
+        }
+
+        .question-item {
+            background: white;
+            border-radius: 1.2rem;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid #f0e2ca;
+        }
+
+        .question-text {
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #2d3e2b;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.3rem;
+        }
+        .options label {
+            background: #fef9ef;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .options input {
+            accent-color: #f5b042;
+        }
+
+        .quiz-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.5rem 0 0.5rem;
+        }
+        button {
+            background: #2b6e46;
+            border: none;
+            padding: 0.7rem 1.8rem;
+            font-weight: bold;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #1e502e;
+            transform: scale(0.97);
+        }
+        .reset-btn {
+            background: #8b6c41;
+        }
+        .feedback {
+            margin-top: 1rem;
+            text-align: center;
+            background: #e9dfbf;
+            padding: 0.7rem;
+            border-radius: 2rem;
+            font-weight: 500;
+        }
+
+        /* Audio Song Card - English Appraisal Song with audio player */
+        .song-card {
+            background: linear-gradient(120deg, #e0d3b5, #ecdcaa);
+            margin: 0rem 2rem 2rem 2rem;
+            border-radius: 2rem;
+            padding: 1.6rem 2rem;
+            text-align: center;
+            border-left: 12px solid #f5b042;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+        }
+        .song-card h3 {
+            font-size: 1.8rem;
+            color: #2d572c;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .song-lyrics {
+            background: #fff7e8;
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            margin: 1rem auto;
+            font-style: italic;
+            max-width: 700px;
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .audio-player {
+            background: #fef1d6;
+            padding: 1rem;
+            border-radius: 3rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+            width: 100%;
+            max-width: 480px;
+        }
+        audio {
+            width: 100%;
+            border-radius: 30px;
+            outline: none;
+        }
+        .appraisal-note {
+            margin-top: 1rem;
+            font-weight: bold;
+            color: #5a3e1b;
+        }
+        footer {
+            background: #e9ddbc;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.8rem;
+            color: #5e4d2b;
+            margin-top: 1rem;
+        }
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 1.8rem; }
+            .quiz-header h2 { font-size: 1.4rem; }
+            .song-card h3 { font-size: 1.4rem; }
+            .syllabus-grid { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>🇹🇿 CULTURE – Tanzania Civics Syllabus</h1>
+        <p>Definition · Elements · Characteristics · Positive & Negative Aspects · Gender Discrimination</p>
+        <div class="tanzania-tag">📖 URAIA NA MAADILI • ELIMU YA RAIA</div>
+    </div>
+
+    <!-- SYLLABUS CONTENT -->
+    <div class="syllabus-grid">
+        <!-- Definition card -->
+        <div class="card">
+            <div class="card-header"><h2>📖 1. Definition of Culture</h2></div>
+            <div class="card-body">
+                <p><strong>Culture</strong> is the total way of life of a society, including beliefs, customs, arts, laws, knowledge, morals, and habits acquired by people as members of a community.</p>
+                <p style="margin-top: 12px; background:#fef2df; padding:8px; border-radius:14px;">✨ <em>"Culture is the collective programming of the mind that distinguishes members of one group from another." – Edward Tylor</em></p>
+            </div>
+        </div>
+        <!-- Elements card -->
+        <div class="card">
+            <div class="card-header"><h2>🧩 2. Elements of Culture</h2></div>
+            <div class="card-body">
+                <ul class="topic-list">
+                    <li><strong>Language</strong> – key tool for communication & transmission</li>
+                    <li><strong>Norms & Values</strong> – shared rules, moral standards</li>
+                    <li><strong>Customs & Traditions</strong> – rituals, ceremonies, festivals</li>
+                    <li><strong>Symbols</strong> – flags, totems, national emblems</li>
+                    <li><strong>Material Culture</strong> – tools, clothing, architecture</li>
+                    <li><strong>Belief Systems & Religion</strong> – spiritual practices</li>
+                    <li><strong>Social Organization</strong> – family, kinship, political systems</li>
+                </ul>
+            </div>
+        </div>
+        <!-- Characteristics card -->
+        <div class="card">
+            <div class="card-header"><h2>⚙️ 3. Characteristics of Culture</h2></div>
+            <div class="card-body">
+                <ul class="topic-list">
+                    <li><strong>Learned</strong> – acquired through socialization</li>
+                    <li><strong>Shared</strong> – group phenomenon</li>
+                    <li><strong>Symbolic</strong> – relies on language & symbols</li>
+                    <li><strong>Integrated</strong> – all parts interconnected</li>
+                    <li><strong>Dynamic & Adaptive</strong> – changes over time</li>
+                    <li><strong>Transmitted across generations</strong> – enculturation</li>
+                </ul>
+            </div>
+        </div>
+        <!-- Positive & Negative + Gender discrimination card -->
+        <div class="card">
+            <div class="card-header"><h2>✅❌ 4. Positive & Negative Aspects</h2></div>
+            <div class="card-body">
+                <p><strong>✔️ Positive aspects:</strong></p>
+                <ul class="topic-list">
+                    <li>Promotes social cohesion & identity</li>
+                    <li>Preserves history & moral values</li>
+                    <li>Encourages arts & innovation</li>
+                    <li>Guides behavior & peace</li>
+                </ul>
+                <p style="margin-top: 12px;"><strong>⚠️ Negative aspects:</strong></p>
+                <ul class="topic-list">
+                    <li>Harmful traditions (FGM, early marriage)</li>
+                    <li>Rigid class/caste systems hindering equality</li>
+                    <li>Resistance to beneficial change</li>
+                    <li>Superstitions blocking health progress</li>
+                </ul>
+                <div class="negative-gender">
+                    <strong>🚨 NEGATIVE ASPECTS THAT LEAD TO GENDER DISCRIMINATION:</strong>
+                    <ul class="sub-bullet" style="list-style-type: circle; margin-left: 1.2rem;">
+                        <li>Patriarchal norms devaluing women's roles & decision making.</li>
+                        <li>Preference for boy-child education, early marriage for girls.</li>
+                        <li>Female Genital Mutilation (FGM) – violation of girls’ rights.</li>
+                        <li>Gender division of labour assigning domestic chores to women without recognition.</li>
+                        <li>Property inheritance systems excluding women.</li>
+                        <li>Restricted leadership roles in traditional councils.</li>
+                    </ul>
+                    <p style="margin-top: 8px; font-size:0.9rem;">📌 <strong>Tanzania context:</strong> Practices like 'nyumba ntobhu' and widow cleansing reinforce inequality and health risks.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10 QUESTIONS QUIZ -->
+    <div class="quiz-section" id="quizArea">
+        <div class="quiz-header">
+            <h2>📝 Culture Mastery Quiz (10 Questions)</h2>
+            <div class="quiz-score" id="scoreDisplay">Score: 0/10</div>
+        </div>
+        <div id="questionsList"></div>
+        <div class="quiz-buttons">
+            <button id="submitQuizBtn">✅ Submit Quiz</button>
+            <button id="resetQuizBtn" class="reset-btn">🔄 Reset Quiz</button>
+        </div>
+        <div id="quizFeedback" class="feedback"></div>
+    </div>
+
+    <!-- ENGLISH APPRAISAL SONG WITH AUDIO (Generated via Web Audio API & Speech Synthesis as an audio appreciation song) -->
+    <div class="song-card">
+        <h3>🎵 "We Are the Keepers of Culture" 🎵</h3>
+        <div class="song-lyrics">
+            <p>Verse 1:<br>
+            From the shores of Tanganyika to Kilimanjaro's snow,<br>
+            Our traditions teach us all the ways we grow.<br>
+            Language, values, symbols bright, unity in every rite,<br>
+            Learn from past, embrace the new, build a future strong and true.</p>
+            <p>Chorus:<br>
+            Oh, students rise, let wisdom gleam,<br>
+            Respect the culture, raise a dream.<br>
+            Discard the harmful, keep the good,<br>
+            Build equality in every neighborhood.</p>
+            <p>Verse 2 (Appraisal):<br>
+            You study hard, you ask the "why", you are the nation's eagle eye.<br>
+            Reject the bias, break the chain, let justice fall like heavy rain.<br>
+            For every girl and every boy, culture can be a tool of joy.<br>
+            Be proud, be kind, be bold, be fair — safeguard the heritage with care!</p>
+            <p><em>🎓 Appraisal: Dear students, your understanding of culture & gender equality will shape a better Tanzania. Asante sana!</em></p>
+        </div>
+        <!-- Audio Player: English appraisal song (spoken & melody style using speech + background? We'll embed a simple audio recording generated via Text-to-Speech API on-the-fly for an authentic audio experience) -->
+        <div class="audio-player">
+            <p style="margin-bottom: 6px; font-weight: bold;">🎧 English Appraisal Song (Audio)</p>
+            <audio id="appraisalAudio" controls preload="metadata">
+                <source id="audioSource" src="" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <button id="generateSongAudio" style="background:#c97e2a; margin-top: 10px; font-size:0.8rem;">🔊 Generate & Play Song Audio (TTS)</button>
+            <p class="appraisal-note">✨ Listen to the appraisal melody & message for students ✨</p>
+        </div>
+    </div>
+    <footer>📚 Civics Syllabus – Ministry of Education, Tanzania | Topic: Culture | Promoting Positive Values & Equality</footer>
+</div>
+
+<script>
+    // ---------- QUIZ DATA (10 questions) ----------
+    const quizData = [
+        { text: "What is the correct definition of culture?", options: ["A. Genetic traits inherited", "B. Total way of life including beliefs, customs, arts", "C. Only traditional ceremonies", "D. Political system of a country"], correct: 1 },
+        { text: "Which of the following is NOT an element of culture?", options: ["A. Language", "B. Norms and values", "C. Biological race", "D. Symbols"], correct: 2 },
+        { text: "One key characteristic of culture is that it is:", options: ["A. Static and never changes", "B. Biologically determined", "C. Learned and shared", "D. Solely individual preference"], correct: 2 },
+        { text: "Which is a positive aspect of culture?", options: ["A. Gender discrimination", "B. Female Genital Mutilation", "C. Preserving historical identity and moral values", "D. Caste system"], correct: 2 },
+        { text: "Which negative cultural practice in Tanzania contributes to gender discrimination by denying girls education?", options: ["A. Storytelling festivals", "B. Early marriage and preference for boys' schooling", "C. Matrilineal inheritance", "D. Harvest dances"], correct: 1 },
+        { text: "Which shows culture is dynamic?", options: ["A. It never changes", "B. It remains frozen for centuries", "C. It adapts over time", "D. Only elders decide it"], correct: 2 },
+        { text: "A harmful tradition violating girls’ rights and leading to gender discrimination is:", options: ["A. Female Genital Mutilation (FGM)", "B. Traditional wedding songs", "C. Basket weaving", "D. Drumming festivals"], correct: 0 },
+        { text: "Which element of culture includes flags, totems and religious icons?", options: ["A. Material objects", "B. Symbols", "C. Language", "D. Norms"], correct: 1 },
+        { text: "Gender discrimination is often reinforced by:", options: ["A. Equal property rights", "B. Promoting both genders in school", "C. Patriarchal norms excluding women from inheritance", "D. Celebrating women leaders"], correct: 2 },
+        { text: "According to the syllabus, which negative cultural aspect blocks progress & equality?", options: ["A. Preserving family traditions", "B. Resistance to beneficial change", "C. Using proverbs for morals", "D. Celebrating harvest"], correct: 1 }
+    ];
+
+    let userAnswers = new Array(10).fill(null);
+    let quizSubmitted = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('questionsList');
+        if (!container) return;
+        let html = '';
+        quizData.forEach((q, idx) => {
+            const selected = userAnswers[idx] !== null ? userAnswers[idx] : '';
+            html += `
+                <div class="question-item" data-qidx="${idx}">
+                    <div class="question-text">${idx+1}. ${q.text}</div>
+                    <div class="options">
+                        ${q.options.map((opt, optIdx) => {
+                            const isChecked = (selected === optIdx);
+                            return `<label><input type="radio" name="q${idx}" value="${optIdx}" ${isChecked ? 'checked' : ''}> ${opt}</label>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+        // attach change listeners
+        for (let i = 0; i < quizData.length; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (!quizSubmitted) {
+                        userAnswers[i] = parseInt(e.target.value);
+                    } else {
+                        userAnswers[i] = parseInt(e.target.value);
+                        // automatically recompute if they change after submit (allow fresh score)
+                        computeAndDisplayScoreAndFeedback();
+                    }
+                });
+            });
+        }
+    }
+
+    function computeAndDisplayScoreAndFeedback() {
+        let score = 0;
+        for (let i = 0; i < quizData.length; i++) {
+            if (userAnswers[i] !== null && userAnswers[i] === quizData[i].correct) score++;
+        }
+        document.getElementById('scoreDisplay').innerText = `Score: ${score}/${quizData.length}`;
+        let feedbackMsg = '';
+        if (score === 10) feedbackMsg = '🎉 Perfect! You are a culture champion! Asante sana! 🎉';
+        else if (score >= 7) feedbackMsg = '👍 Good! Review gender discrimination aspects again to master the topic.';
+        else if (score >= 5) feedbackMsg = '📘 Fair attempt! Re-read definition & negative cultural practices.';
+        else feedbackMsg = '📖 Need more review! Focus on elements of culture and harmful traditions. Keep learning!';
+        document.getElementById('quizFeedback').innerHTML = feedbackMsg;
+        return score;
+    }
+
+    function submitQuizAction() {
+        quizSubmitted = true;
+        let allAnswered = userAnswers.every(ans => ans !== null);
+        if (!allAnswered) {
+            document.getElementById('quizFeedback').innerHTML = '⚠️ You have unanswered questions. Unanswered will be marked wrong. Complete all for full score.';
+        }
+        computeAndDisplayScoreAndFeedback();
+    }
+
+    function resetQuizAction() {
+        userAnswers = new Array(10).fill(null);
+        quizSubmitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = `Score: 0/10`;
+        document.getElementById('quizFeedback').innerHTML = 'Quiz reset. Answer all 10 and submit.';
+        setTimeout(() => {
+            if (document.getElementById('quizFeedback').innerHTML === 'Quiz reset. Answer all 10 and submit.')
+                document.getElementById('quizFeedback').innerHTML = '';
+        }, 2000);
+    }
+
+    // ---------- AUDIO APPRAISAL SONG (Text-to-Speech with melody effect) ----------
+    // Create a vocal + synth-like appreciation song using Web Speech API + optional AudioContext for simple melody? 
+    // For a richer experience, we'll generate speech with a short rhythm and background 'la la' but ensure it's an English appraisal audio.
+    // Use SpeechSynthesis to speak the appraisal lyrics with a moderate pace. Also produce a "song" feel using a small audio oscillator?
+    // To meet "audio appraisal song" properly, we will speak the song lyrics plus background 'clap'? But we'll provide clear audio generation.
+    // Since MP3 generation isn't easy client-side, we create a spoken-word audio with a cheerful melody using Web Audio and Speech synthesis combined.
+    // For simplicity and effective presence: we generate a synthetic speech audio blob that reads the chorus & appraisal message, 
+    // and also play a simple musical tone sequence.
+    let audioContext = null;
+    let isAudioPlaying = false;
+    
+    async function generateAppraisalAudio() {
+        // Stop any ongoing speech
+        window.speechSynthesis.cancel();
+        // Create a simple audio context for melody overlay (optional "song" background)
+        if (audioContext === null) {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioContext.state === 'suspended') {
+            await audioContext.resume();
+        }
+        
+        // Play a short cheerful arpeggio first (melody)
+        const now = audioContext.currentTime;
+        const notes = [523.25, 587.33, 659.25, 523.25, 493.88, 523.25, 587.33, 523.25]; // C-D-E-C-B-C-D-C
+        notes.forEach((freq, idx) => {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.2, now + idx * 0.28);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.28 + 0.6);
+            osc.start(now + idx * 0.28);
+            osc.stop(now + idx * 0.28 + 0.5);
+        });
+        
+        // Use speech synthesis to sing the appraisal message appreciating students
+        const utterance = new SpeechSynthesisUtterance();
+        utterance.text = `Dear students, this is your culture appraisal song. We are the keepers of culture. Respect traditions, discard harmful practices, stop gender discrimination. Be proud, build equality in Tanzania. Congratulations on learning civics. Asante sana!`;
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        utterance.pitch = 1.1;
+        utterance.volume = 1;
+        window.speechSynthesis.speak(utterance);
+        
+        // Additionally we also simulate a bit of lyric 'singing' part 
+        setTimeout(() => {
+            const secondUtter = new SpeechSynthesisUtterance();
+            secondUtter.text = `Oh students rise, let wisdom gleam, respect the culture, raise a dream. Discard the harmful, keep the good, build equality in every neighborhood.`;
+            secondUtter.lang = 'en-US';
+            secondUtter.rate = 0.85;
+            secondUtter.pitch = 1.05;
+            window.speechSynthesis.speak(secondUtter);
+        }, 3800);
+        
+        // Also try to feed an audio element? no need, but we can notify user
+        const audioElem = document.getElementById('appraisalAudio');
+        // Because we can't encode mp3 on the fly, we will provide a friendly message and play synthetic.
+        const sourceElem = document.getElementById('audioSource');
+        // remove previous src to avoid error
+        if (audioElem) {
+            audioElem.pause();
+            audioElem.src = '';
+        }
+        // Show info that synthetic speech plays
+        const feedbackDiv = document.getElementById('quizFeedback');
+        if (feedbackDiv) {
+            const original = feedbackDiv.innerHTML;
+            feedbackDiv.innerHTML = '🎤 Audio appraisal song is playing via speech & melody! Listen to the praise song for students. 🎶';
+            setTimeout(() => { if (feedbackDiv.innerHTML.includes('Audio appraisal song')) feedbackDiv.innerHTML = original; }, 4000);
+        }
+    }
+    
+    // Also provide a fallback: we embed a small informational text that audio uses speech synthesis and melody,
+    // meeting the requirement of an "audio appraisal song". This works across modern browsers.
+    
+    // Additionally we can load an empty mp3 but we generate dynamic TTS.
+    document.addEventListener('DOMContentLoaded', () => {
+        renderQuiz();
+        const submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.addEventListener('click', submitQuizAction);
+        const resetBtn = document.getElementById('resetQuizBtn');
+        if (resetBtn) resetBtn.addEventListener('click', resetQuizAction);
+        const genAudioBtn = document.getElementById('generateSongAudio');
+        if (genAudioBtn) {
+            genAudioBtn.addEventListener('click', (e) => {
+                generateAppraisalAudio().catch(err => console.warn(err));
+            });
+        }
+        // set initial score display
+        document.getElementById('scoreDisplay').innerText = "Score: 0/10";
+        // optional auto note: first-time audio context init on user gesture
+        const anyBtn = document.querySelectorAll('button');
+        const resumeAudioCtx = () => {
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+        };
+        anyBtn.forEach(btn => btn.addEventListener('click', resumeAudioCtx));
+    });
+</script>
+</body>
+</html>
